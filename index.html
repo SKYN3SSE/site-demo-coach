@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadence – Coaching sportif personnalisé</title>
+<meta name="description" content="Cadence, coaching sportif personnalisé : perte de poids, prise de muscle, préparation course. Première séance découverte offerte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a href="#accueil" class="logo">Cadence</a>
+  <nav aria-label="Navigation principale">
+    <a href="#programmes">Programmes</a>
+    <a href="#seance">Une séance</a>
+    <a href="#tarifs">Tarifs</a>
+    <a href="#apropos">À propos</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="btn small" href="#contact">Séance offerte</a>
+</header>
+
+<main>
+  <section id="accueil" class="hero">
+    <h1><span>Votre corps,</span> <span>votre rythme.</span></h1>
+    <p class="lead">Coaching sportif personnalisé en salle, en extérieur ou à domicile. Un programme adapté à vous, un suivi chaque semaine.</p>
+    <div class="actions">
+      <a class="btn light" href="#contact">Réserver ma séance découverte</a>
+      <a class="btn ghost" href="#programmes">Voir les programmes</a>
+    </div>
+  </section>
+
+  <section id="programmes" class="section">
+    <h2>Trois objectifs, trois approches</h2>
+    <div class="tabs" role="tablist" aria-label="Programmes">
+      <button role="tab" class="tab active" aria-selected="true" aria-controls="p-poids" id="t-poids">Perdre du poids</button>
+      <button role="tab" class="tab" aria-selected="false" aria-controls="p-muscle" id="t-muscle">Se muscler</button>
+      <button role="tab" class="tab" aria-selected="false" aria-controls="p-course" id="t-course">Mieux courir</button>
+    </div>
+
+    <div class="panel active" id="p-poids" role="tabpanel" aria-labelledby="t-poids">
+      <div>
+        <h3>Perdre du poids durablement</h3>
+        <p>Pas de régime choc ni de séances punitives. On construit une routine que vous pouvez tenir, avec un renforcement musculaire pour dépenser plus au repos.</p>
+      </div>
+      <ul>
+        <li>Bilan de départ et objectifs réalistes</li>
+        <li>2 à 3 séances par semaine, progressives</li>
+        <li>Conseils d'hygiène de vie, sans interdits</li>
+      </ul>
+    </div>
+    <div class="panel" id="p-muscle" role="tabpanel" aria-labelledby="t-muscle" hidden>
+      <div>
+        <h3>Prendre du muscle proprement</h3>
+        <p>Technique d'abord, charges ensuite. Un programme écrit pour vous, qui évolue toutes les quatre semaines pour que vous continuiez à progresser.</p>
+      </div>
+      <ul>
+        <li>Apprentissage des mouvements de base</li>
+        <li>Suivi des charges et des progrès</li>
+        <li>Programme à faire seul entre les séances</li>
+      </ul>
+    </div>
+    <div class="panel" id="p-course" role="tabpanel" aria-labelledby="t-course" hidden>
+      <div>
+        <h3>Courir plus loin, sans se blesser</h3>
+        <p>Du premier 5 km au semi-marathon : plan d'entraînement, travail de la foulée et renforcement ciblé pour courir longtemps.</p>
+      </div>
+      <ul>
+        <li>Plan sur 8 à 12 semaines selon votre course</li>
+        <li>Séances d'allure en groupe ou en duo</li>
+        <li>Prévention des blessures courantes</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="seance" class="section band">
+    <h2>Une séance d'une heure, minute par minute</h2>
+    <div class="timeline">
+      <div class="seg" style="--m:10;--d:0s"><div class="bar"></div><h3>Échauffement</h3><p>10 min. Mobilité et activation, pour partir sans risque.</p></div>
+      <div class="seg" style="--m:35;--d:.35s"><div class="bar"></div><h3>Bloc principal</h3><p>35 min. Le cœur de la séance, adapté à votre niveau du jour.</p></div>
+      <div class="seg" style="--m:10;--d:.7s"><div class="bar"></div><h3>Finisseur</h3><p>10 min. Court, intense, et on a le sourire à la fin.</p></div>
+      <div class="seg" style="--m:5;--d:1.05s"><div class="bar"></div><h3>Retour au calme</h3><p>5 min. Étirements et bilan.</p></div>
+    </div>
+  </section>
+
+  <section id="tarifs" class="section">
+    <h2>Tarifs</h2>
+    <p class="intro">Première séance découverte offerte, sans engagement.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Séance à l'unité</h3>
+        <p class="price">50 €</p>
+        <ul><li>1 heure en tête-à-tête</li><li>Salle, extérieur ou domicile</li></ul>
+      </div>
+      <div class="plan featured">
+        <h3>Pack 10 séances</h3>
+        <p class="price">450 €</p>
+        <ul><li>Soit 45 € la séance</li><li>Valable 4 mois</li><li>Programme personnalisé inclus</li></ul>
+      </div>
+      <div class="plan">
+        <h3>Suivi mensuel</h3>
+        <p class="price">190 € <small>par mois</small></p>
+        <ul><li>4 séances par mois</li><li>Messages et ajustements illimités</li><li>Sans engagement</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="apropos" class="section">
+    <div class="about">
+      <figure class="portrait"><img src="images/coach.jpg" alt="Hugo, coach sportif" loading="lazy" width="800" height="1000"></figure>
+      <div>
+        <h2>Hugo, votre coach</h2>
+        <p>Coach sportif diplômé, j'accompagne depuis huit ans des débutants comme des sportifs confirmés. Ma méthode tient en une idée : le meilleur programme est celui que vous suivez vraiment.</p>
+        <p>Je m'adapte à votre emploi du temps, à vos contraintes et à vos envies. Les premières semaines, on construit l'habitude. Ensuite, on monte en puissance.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <h2>Ils ont commencé comme vous</h2>
+    <div class="quotes">
+      <blockquote><p>Je n'avais pas fait de sport depuis dix ans. Six mois plus tard, je cours mon premier 10 km.</p><cite>Sophie, 42 ans</cite></blockquote>
+      <blockquote><p>Des séances variées, jamais ennuyeuses, et un vrai suivi. Je ne reviendrais pas en arrière.</p><cite>Karim, 35 ans</cite></blockquote>
+      <blockquote><p>Il a corrigé mes mouvements et mes douleurs de dos ont disparu en quelques semaines.</p><cite>Julie, 29 ans</cite></blockquote>
+    </div>
+  </section>
+
+  <section id="questions" class="section">
+    <h2>Questions fréquentes</h2>
+    <div class="faq">
+      <details><summary>Je suis débutant, est-ce pour moi ?</summary><p>Oui. La moitié de mes clients démarrent de zéro. Chaque séance est adaptée à votre niveau.</p></details>
+      <details><summary>Où ont lieu les séances ?</summary><p>En salle partenaire, en extérieur (parc, stade) ou chez vous. On choisit selon votre objectif et votre confort.</p></details>
+      <details><summary>Que se passe-t-il si je dois annuler ?</summary><p>Prévenez-moi au moins 24 heures à l'avance : la séance est reportée sans frais.</p></details>
+      <details><summary>Faut-il un certificat médical ?</summary><p>Un avis de votre médecin est recommandé avant de reprendre le sport, surtout après une longue pause ou en cas de problème de santé.</p></details>
+    </div>
+  </section>
+
+  <section id="contact" class="section band">
+    <h2>Réserver ma séance offerte</h2>
+    <p class="intro">Je vous réponds sous 24 heures pour fixer un créneau.</p>
+    <form id="resa" novalidate>
+      <label>Nom<input type="text" name="nom" required autocomplete="name"></label>
+      <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
+      <label>Téléphone<input type="tel" name="tel" autocomplete="tel"></label>
+      <label>Votre objectif
+        <select name="objectif" required>
+          <option value="">Choisir</option>
+          <option>Perdre du poids</option>
+          <option>Me muscler</option>
+          <option>Mieux courir</option>
+          <option>Autre</option>
+        </select>
+      </label>
+      <label class="wide">Un mot sur vous (facultatif)<textarea name="message" rows="3"></textarea></label>
+      <button class="btn" type="submit">Demander ma séance offerte</button>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Cadence. Site de démonstration.</p>
+  <p>contact@cadence-coaching.fr · 01 23 45 67 89 · <a href="#">Mentions légales</a></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
