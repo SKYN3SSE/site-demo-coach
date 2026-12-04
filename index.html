@@ -141,8 +141,13 @@
 
   <section id="contact" class="section band">
     <h2>Réserver ma séance offerte</h2>
-    <p class="intro">Je vous réponds sous 24 heures pour fixer un créneau.</p>
+    <p class="intro">Je vous réponds sous 24 heures pour fixer un créneau.<span class="demo">Site de démonstration : votre demande est envoyée à son créateur, aucune séance n’est réservée.</span></p>
     <form id="resa" novalidate>
+      <!-- À MODIFIER : remplacez VOTRE_CLE_ICI par votre clé Web3Forms (la même que pour le portfolio) -->
+      <input type="hidden" name="access_key" value="VOTRE_CLE_ICI">
+      <input type="hidden" name="subject" value="Nouvelle demande de séance (démo Cadence)">
+      <input type="hidden" name="from_name" value="Démo coach Cadence">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label>Nom<input type="text" name="nom" required autocomplete="name"></label>
       <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
       <label>Téléphone<input type="tel" name="tel" autocomplete="tel"></label>
@@ -164,7 +169,7 @@
 
 <footer>
   <p>© 2026 Cadence. Site de démonstration.</p>
-  <p>contact@cadence-coaching.fr · 01 23 45 67 89 · <a href="#">Mentions légales</a></p>
+  <p>contact@cadence-coaching.fr · 01 23 45 67 89 · Site de démonstration réalisé par <a href="https://skyn3sse.github.io/">Roan</a></p>
 </footer>
 
 <script src="script.js"></script>

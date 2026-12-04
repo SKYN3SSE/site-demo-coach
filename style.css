@@ -111,3 +111,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;paddin
   *{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+
+/* Démo : formulaire relié et mention */
+.hp{position:absolute;left:-9999px;opacity:0}
+.demo{display:block;margin-top:.5rem;font-size:.9rem;font-style:italic}
+button:disabled{opacity:.6;cursor:wait}
