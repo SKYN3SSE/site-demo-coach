@@ -8,18 +8,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏃</text></svg>">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cadence – Coaching sportif personnalisé">
+<meta property="og:description" content="Coaching sportif personnalisé : perte de poids, prise de muscle, course à pied. Réservez votre séance découverte en ligne.">
+<meta property="og:url" content="https://roan-web.github.io/site-demo-coach/">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="nav">
   <a href="#accueil" class="logo">Cadence</a>
-  <nav aria-label="Navigation principale">
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span></button>
+  <nav id="menu" aria-label="Navigation principale">
     <a href="#programmes">Programmes</a>
     <a href="#seance">Une séance</a>
     <a href="#tarifs">Tarifs</a>
     <a href="#apropos">À propos</a>
     <a href="#questions">Questions</a>
+    <a href="#creneaux">Créneaux</a>
   </nav>
   <a class="btn small" href="#contact">Séance offerte</a>
 </header>
@@ -139,6 +146,12 @@
     </div>
   </section>
 
+  <section id="creneaux" class="section">
+    <h2>Créneaux de la semaine</h2>
+    <p class="intro">Choisissez un créneau pour votre séance découverte, je vous le confirme par e-mail. Les créneaux barrés sont complets.</p>
+    <div class="slots" id="slots"></div>
+  </section>
+
   <section id="contact" class="section band">
     <h2>Réserver ma séance offerte</h2>
     <p class="intro">Je vous réponds sous 24 heures pour fixer un créneau.<span class="demo">Site de démonstration : votre demande est envoyée à son créateur, aucune séance n’est réservée.</span></p>
@@ -161,6 +174,8 @@
         </select>
       </label>
       <label class="wide">Un mot sur vous (facultatif)<textarea name="message" rows="3"></textarea></label>
+      <input type="hidden" name="creneau">
+      <p class="picked" id="picked">Aucun créneau choisi : je vous proposerai des disponibilités.</p>
       <button class="btn" type="submit">Demander ma séance offerte</button>
       <p id="msg" role="status" aria-live="polite"></p>
     </form>
@@ -169,7 +184,7 @@
 
 <footer>
   <p>© 2026 Cadence. Site de démonstration.</p>
-  <p>contact@cadence-coaching.fr · 01 23 45 67 89 · Site de démonstration réalisé par <a href="https://skyn3sse.github.io/">Roan</a></p>
+  <p>contact@cadence-coaching.fr · 01 23 45 67 89 · Site de démonstration réalisé par <a href="https://roan-web.github.io/">Roan</a></p>
 </footer>
 
 <script src="script.js"></script>

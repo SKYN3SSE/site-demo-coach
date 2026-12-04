@@ -71,3 +71,62 @@ form.addEventListener('submit', async e => {
   }
   btn.disabled = false;
 });
+
+// Menu mobile
+const navBar = document.querySelector('.nav');
+const burger = document.querySelector('.burger');
+const closeMenu = () => { navBar.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Ouvrir le menu'); };
+burger.addEventListener('click', () => {
+  const open = navBar.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+});
+navBar.querySelectorAll('nav a').forEach(a => a.addEventListener('click', closeMenu));
+
+// Créneaux de la semaine (démo : les créneaux complets sont simulés)
+const slotsEl = document.getElementById('slots');
+const picked = document.getElementById('picked');
+const PICK_DEFAULT = picked.textContent;
+const TIMES = ['07:00', '12:15', '18:00', '19:30'];
+const start = new Date();
+for (let i = 1, shown = 0; shown < 6; i++) {
+  const d = new Date(start);
+  d.setDate(start.getDate() + i);
+  if (d.getDay() === 0) continue;
+  shown++;
+  const label = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const col = document.createElement('div');
+  col.className = 'day';
+  col.innerHTML = `<h3>${d.toLocaleDateString('fr-FR', { weekday: 'long' })}</h3><p>${d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}</p>`;
+  TIMES.forEach((t, j) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'slot';
+    b.textContent = t;
+    if ((d.getDate() + j * 3) % 4 === 0) {
+      b.disabled = true;
+      b.classList.add('full');
+      b.setAttribute('aria-label', `${label} à ${t}, complet`);
+    } else {
+      b.setAttribute('aria-label', `${label} à ${t}`);
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => {
+        slotsEl.querySelectorAll('.chosen').forEach(x => { x.classList.remove('chosen'); x.setAttribute('aria-pressed', 'false'); });
+        b.classList.add('chosen');
+        b.setAttribute('aria-pressed', 'true');
+        form.elements.creneau.value = `${label} à ${t}`;
+        picked.textContent = `Créneau choisi : ${label} à ${t}`;
+        picked.classList.add('ok');
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+    col.appendChild(b);
+  });
+  slotsEl.appendChild(col);
+}
+form.addEventListener('reset', () => {
+  slotsEl.querySelectorAll('.chosen').forEach(x => { x.classList.remove('chosen'); x.setAttribute('aria-pressed', 'false'); });
+  form.elements.creneau.value = '';
+  picked.textContent = PICK_DEFAULT;
+  picked.classList.remove('ok');
+});
