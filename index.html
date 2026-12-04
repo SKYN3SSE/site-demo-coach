@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 
 <header class="nav">
   <a href="#accueil" class="logo">Cadence</a>
@@ -33,12 +34,19 @@
 
 <main>
   <section id="accueil" class="hero">
-    <h1><span>Votre corps,</span> <span>votre rythme.</span></h1>
-    <p class="lead">Coaching sportif personnalisé en salle, en extérieur ou à domicile. Un programme adapté à vous, un suivi chaque semaine.</p>
-    <div class="actions">
-      <a class="btn light" href="#contact">Réserver ma séance découverte</a>
-      <a class="btn ghost" href="#programmes">Voir les programmes</a>
+    <div class="hero-in">
+      <h1><span>Votre corps,</span> <span>votre rythme.</span></h1>
+      <p class="lead">Coaching sportif personnalisé en salle, en extérieur ou à domicile. Un programme adapté à vous, un suivi chaque semaine.</p>
+      <a class="next-slot" id="next-slot" href="#creneaux" hidden><span class="pulse" aria-hidden="true"></span><span></span></a>
+      <div class="actions">
+        <a class="btn light magnetic" href="#contact">Réserver ma séance découverte</a>
+        <a class="btn ghost" href="#programmes">Voir les programmes</a>
+      </div>
     </div>
+    <svg class="ecg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+      <path class="base" d="M0 70 H150 l15 0 l12 -40 l16 80 l14 -60 l12 20 H420 l15 0 l12 -40 l16 80 l14 -60 l12 20 H690 l15 0 l12 -40 l16 80 l14 -60 l12 20 H960 l15 0 l12 -40 l16 80 l14 -60 l12 20 H1200"/>
+      <path class="beat" pathLength="1" d="M0 70 H150 l15 0 l12 -40 l16 80 l14 -60 l12 20 H420 l15 0 l12 -40 l16 80 l14 -60 l12 20 H690 l15 0 l12 -40 l16 80 l14 -60 l12 20 H960 l15 0 l12 -40 l16 80 l14 -60 l12 20 H1200"/>
+    </svg>
   </section>
 
   <section id="programmes" class="section">
@@ -53,6 +61,7 @@
       <div>
         <h3>Perdre du poids durablement</h3>
         <p>Pas de régime choc ni de séances punitives. On construit une routine que vous pouvez tenir, avec un renforcement musculaire pour dépenser plus au repos.</p>
+        <div class="meters"><div class="meter"><span>Cardio</span><i style="--v:0.8"></i></div><div class="meter"><span>Renforcement</span><i style="--v:0.5"></i></div><div class="meter"><span>Intensité</span><i style="--v:0.6"></i></div></div>
       </div>
       <ul>
         <li>Bilan de départ et objectifs réalistes</li>
@@ -64,6 +73,7 @@
       <div>
         <h3>Prendre du muscle proprement</h3>
         <p>Technique d'abord, charges ensuite. Un programme écrit pour vous, qui évolue toutes les quatre semaines pour que vous continuiez à progresser.</p>
+        <div class="meters"><div class="meter"><span>Cardio</span><i style="--v:0.3"></i></div><div class="meter"><span>Renforcement</span><i style="--v:0.95"></i></div><div class="meter"><span>Intensité</span><i style="--v:0.7"></i></div></div>
       </div>
       <ul>
         <li>Apprentissage des mouvements de base</li>
@@ -75,6 +85,7 @@
       <div>
         <h3>Courir plus loin, sans se blesser</h3>
         <p>Du premier 5 km au semi-marathon : plan d'entraînement, travail de la foulée et renforcement ciblé pour courir longtemps.</p>
+        <div class="meters"><div class="meter"><span>Cardio</span><i style="--v:0.95"></i></div><div class="meter"><span>Renforcement</span><i style="--v:0.4"></i></div><div class="meter"><span>Intensité</span><i style="--v:0.75"></i></div></div>
       </div>
       <ul>
         <li>Plan sur 8 à 12 semaines selon votre course</li>
@@ -86,6 +97,7 @@
 
   <section id="seance" class="section band">
     <h2>Une séance d'une heure, minute par minute</h2>
+    <p class="chrono" aria-hidden="true"><span id="chrono">60</span><small>minutes</small></p>
     <div class="timeline">
       <div class="seg" style="--m:10;--d:0s"><div class="bar"></div><h3>Échauffement</h3><p>10 min. Mobilité et activation, pour partir sans risque.</p></div>
       <div class="seg" style="--m:35;--d:.35s"><div class="bar"></div><h3>Bloc principal</h3><p>35 min. Le cœur de la séance, adapté à votre niveau du jour.</p></div>
@@ -98,21 +110,35 @@
     <h2>Tarifs</h2>
     <p class="intro">Première séance découverte offerte, sans engagement.</p>
     <div class="plans">
-      <div class="plan">
+      <div class="plan" id="plan-unite">
         <h3>Séance à l'unité</h3>
         <p class="price">50 €</p>
         <ul><li>1 heure en tête-à-tête</li><li>Salle, extérieur ou domicile</li></ul>
       </div>
-      <div class="plan featured">
+      <div class="plan featured" id="plan-pack">
         <h3>Pack 10 séances</h3>
         <p class="price">450 €</p>
         <ul><li>Soit 45 € la séance</li><li>Valable 4 mois</li><li>Programme personnalisé inclus</li></ul>
       </div>
-      <div class="plan">
+      <div class="plan" id="plan-suivi">
         <h3>Suivi mensuel</h3>
-        <p class="price">190 € <small>par mois</small></p>
-        <ul><li>4 séances par mois</li><li>Messages et ajustements illimités</li><li>Sans engagement</li></ul>
+        <p class="price">170 € <small>par mois</small></p>
+        <ul><li>4 séances par mois</li><li>Séance en plus : 40 €</li><li>Messages et ajustements illimités</li><li>Sans engagement</li></ul>
       </div>
+    </div>
+    <div class="sim">
+      <h3>Quelle formule pour vous ?</h3>
+      <div class="sim-row">
+        <label for="sessions">Séances par mois</label>
+        <input type="range" id="sessions" min="1" max="12" value="4">
+        <output id="sim-n" for="sessions">4</output>
+      </div>
+      <div class="sim-bars">
+        <div class="bar-row" data-plan="plan-unite"><span>À l’unité</span><i></i><b></b></div>
+        <div class="bar-row" data-plan="plan-pack"><span>Pack 10 séances</span><i></i><b></b></div>
+        <div class="bar-row" data-plan="plan-suivi"><span>Suivi mensuel</span><i></i><b></b></div>
+      </div>
+      <p class="sim-out" id="sim-out" aria-live="polite"></p>
     </div>
   </section>
 
@@ -133,6 +159,12 @@
       <blockquote><p>Je n'avais pas fait de sport depuis dix ans. Six mois plus tard, je cours mon premier 10 km.</p><cite>Sophie, 42 ans</cite></blockquote>
       <blockquote><p>Des séances variées, jamais ennuyeuses, et un vrai suivi. Je ne reviendrais pas en arrière.</p><cite>Karim, 35 ans</cite></blockquote>
       <blockquote><p>Il a corrigé mes mouvements et mes douleurs de dos ont disparu en quelques semaines.</p><cite>Julie, 29 ans</cite></blockquote>
+      <blockquote><p>À 51 ans, je pensais qu'il était trop tard. Je soulève aujourd'hui plus lourd qu'à 30 ans.</p><cite>Thomas, 51 ans</cite></blockquote>
+      <blockquote><p>Les séances en extérieur ont tout changé : je n'ai jamais autant eu envie de m'entraîner.</p><cite>Inès, 24 ans</cite></blockquote>
+    </div>
+    <div class="slider-ctl">
+      <button type="button" class="prev" aria-label="Avis précédent">←</button>
+      <button type="button" class="next" aria-label="Avis suivant">→</button>
     </div>
   </section>
 

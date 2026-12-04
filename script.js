@@ -130,3 +130,100 @@ form.addEventListener('reset', () => {
   picked.textContent = PICK_DEFAULT;
   picked.classList.remove('ok');
 });
+
+// ===== Effets avancés =====
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = matchMedia('(pointer: fine)').matches;
+
+// Barre de progression de lecture
+const progress = document.querySelector('.progress');
+const onProgress = () => {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  progress.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+};
+onProgress();
+addEventListener('scroll', onProgress, { passive: true });
+addEventListener('resize', onProgress);
+
+// Prochain créneau libre, affiché dans l'accueil
+const firstFree = slotsEl.querySelector('.slot:not(.full)');
+if (firstFree) {
+  const ns = document.getElementById('next-slot');
+  ns.querySelector('span:last-child').textContent = `Prochain créneau libre : ${firstFree.getAttribute('aria-label')}`;
+  ns.hidden = false;
+}
+
+// Chronomètre de la séance, synchronisé avec les barres
+const chrono = document.getElementById('chrono');
+chrono.textContent = '0';
+const chronoIO = new IntersectionObserver(entries => {
+  if (!entries[0].isIntersecting) return;
+  chronoIO.disconnect();
+  const t0 = performance.now(), dur = reduceMotion ? 0 : 1950;
+  const tick = now => {
+    const p = dur ? Math.min((now - t0) / dur, 1) : 1;
+    chrono.textContent = Math.round(60 * p);
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}, { threshold: 0.3 });
+chronoIO.observe(document.querySelector('.timeline'));
+
+// Simulateur : quelle formule coûte le moins cher selon le nombre de séances
+const PLANS = [
+  { id: 'plan-unite', name: 'Séance à l’unité', cost: n => 50 * n },
+  { id: 'plan-pack', name: 'Pack 10 séances', cost: n => Math.max(45 * n, 450 / 4) },
+  { id: 'plan-suivi', name: 'Suivi mensuel', cost: n => 170 + 40 * Math.max(0, n - 4) }
+];
+const range = document.getElementById('sessions');
+const simN = document.getElementById('sim-n');
+const simOut = document.getElementById('sim-out');
+const euro = v => v.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+function simulate() {
+  const n = +range.value;
+  simN.textContent = n;
+  const costs = PLANS.map(p => p.cost(n));
+  const min = Math.min(...costs), max = Math.max(...costs), best = costs.indexOf(min);
+  PLANS.forEach((p, i) => {
+    const row = document.querySelector(`[data-plan="${p.id}"]`);
+    row.classList.toggle('best', i === best);
+    row.querySelector('i').style.transform = `scaleX(${costs[i] / max})`;
+    row.querySelector('b').textContent = euro(costs[i]);
+    document.getElementById(p.id).classList.toggle('best', i === best);
+  });
+  simOut.textContent = `Pour ${n} séance${n > 1 ? 's' : ''} par mois, la formule la plus avantageuse est « ${PLANS[best].name} » : ${euro(min)} par mois, soit ${euro(min / n)} la séance.`;
+}
+range.addEventListener('input', simulate);
+simulate();
+
+// Cartes de tarifs en relief et bouton « aimanté » (souris uniquement)
+if (finePointer && !reduceMotion) {
+  document.querySelectorAll('.plan').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+    });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+  });
+  document.querySelectorAll('.magnetic').forEach(btn => {
+    btn.addEventListener('pointermove', e => {
+      const r = btn.getBoundingClientRect();
+      btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
+    });
+    btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+  });
+}
+
+// Carrousel des avis
+const track = document.querySelector('.quotes');
+document.querySelectorAll('.slider-ctl button').forEach(b => b.addEventListener('click', () => {
+  const step = track.querySelector('blockquote').offsetWidth + 24;
+  track.scrollBy({ left: b.classList.contains('next') ? step : -step, behavior: reduceMotion ? 'auto' : 'smooth' });
+}));
+
+// Apparition des titres et des blocs au défilement
+const rvIO = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); rvIO.unobserve(e.target); }
+}), { threshold: 0.15 });
+document.querySelectorAll('main section:not(.hero) h2, .plans, .sim, .about, .faq, .quotes').forEach(el => { el.classList.add('rv'); rvIO.observe(el); });
